@@ -1,5 +1,5 @@
 ---
-title: "GoingCrazyyy"
+title: "Loading and Cleaning Data"
 output: html_document
 date: "2026-12-11"
 ---
