@@ -8,6 +8,7 @@ output:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
+zdata<-read.csv('region_z.csv')
 ```
 
 ## Loading the Dataset
