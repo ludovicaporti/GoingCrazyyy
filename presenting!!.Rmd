@@ -21,7 +21,11 @@ When you click the **Knit** button a document will be generated that includes bo
 summary(cars)
 ```
 
-## Including Plots
+## Conduct a binomial regression
+
+## Assess the prevalence of health issues in the cohort
+
+##Assess how representative the sample is compared to the population
 
 You can also embed plots, for example:
 
