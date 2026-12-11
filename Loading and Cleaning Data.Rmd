@@ -31,7 +31,6 @@ To clean the data we decided to do this:
 1. Check how many rows have Age and Physical as NA (2) and remove them
 
 ```{r}
-
 length(which(is.na(zdata$Age) | is.na(zdata$Physical))) 
 zdata1 <- zdata[which(!is.na(zdata$Age) & !is.na(zdata$Physical)),] 
 #renaming columns to merge
@@ -50,29 +49,34 @@ colnames(SouthEast_noID)
 
 SouthEast_noIDorder <- SouthEast_noID[,c(1, 8, 2, 3, 4, 5, 6, 7)]
 colnames(SouthEast_noIDorder)
-merged <- rbind(A, B, P, SouthEast_noIDorder)
+grouped <- rbind(A, B, P, SouthEast_noIDorder)
 ```
 
 ## Prepping the Data for Analysis
 ```{r}
-zdata$binary_health<-ifelse(zdata$PH == "Yes", 1, 0) ##1 if physical health issues is yes, 0 if no
-zdata$binary_belief<-ifelse(zdata$Belief == "Yes", 1, 0) ##1 if belief is yes, 0 if no
-zdata$binary_mental<-ifelse(zdata$MH == "Yes", 1, 0) ##1 if mental health issues is yes, 0 if no
+grouped$binary_health<-ifelse(grouped$PH == "Yes", 1, 0) ##1 if physical health issues is yes, 0 if no
+grouped$binary_belief<-ifelse(grouped$Belief == "Yes", 1, 0) ##1 if belief is yes, 0 if no
+grouped$binary_mental<-ifelse(grouped$MH == "Yes", 1, 0) ##1 if mental health issues is yes, 0 if no
 ```
 
 ## Task 1
 Running a binomial regression to assess whether individuals with on-going health issues believe their condition will get worse while waiting for treatment 
 ```{r}
-fit.glm <- glm(binary_health ~ binary_belief, data = zdata, family = binomial)
+fit.glm <- glm(binary_health ~ binary_belief, data = grouped, family = binomial)
 summary (fit.glm)
 ```
 
 ## Task 2 
+Assess the prevalence of health issues in the cohort (adjusting for
+factors).
+```{r}
+prevalence_health_condition <- glm(binary_mental ~ Age + binary_health,
+           data = grouped,
+           family = binomial(link = "logit"))
+```
 
 ## Task 3
-
-```{r pressure, echo=FALSE}
-plot(pressure)
-```
+Assess how representative the sample is compared to the
+population.
 
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
