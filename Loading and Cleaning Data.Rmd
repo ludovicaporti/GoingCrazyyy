@@ -80,4 +80,6 @@ prevalence_health_condition <- glm(binary_mental ~ Age + binary_health,
 Assess how representative the sample is compared to the
 population.
 
+*we were planning on running a chi-square to make assess the representative sample however the cleaning data had a mistake and we had to use the rest of our time to make sure we could knit the file.
+
 Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
