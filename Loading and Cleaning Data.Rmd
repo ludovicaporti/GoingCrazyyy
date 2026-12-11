@@ -1,7 +1,9 @@
 ---
 title: "Loading and Cleaning Data"
-output: html_document
 date: "2026-12-11"
+output: 
+ html_document:
+   theme: flatly
 ---
 
 ```{r setup, include=FALSE}
