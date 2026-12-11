@@ -22,6 +22,9 @@ A <- read.xlsx(xlsxFile=here("A.xlsx"))
 B <- read.xlsx(xlsxFile=here("B.xlsx"))
 P <- read.xlsx(xlsxFile=here("P.xlsx"))
 SouthEast <- read.xlsx(xlsxFile=here("SouthEast.xlsx"))
+#renaming columns to merge
+names(SouthEast)[names(SouthEast)== "Phusical"] <- "PH"
+names(SouthEast)[names(SouthEast)== "Mental"] <- "MH"
 ```
 
 
