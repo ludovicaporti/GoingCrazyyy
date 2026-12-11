@@ -18,9 +18,14 @@ When you click the **Knit** button a document will be generated that includes bo
 summary(cars)
 ```
 
-## Including Plots
+## Loading the Dataset
 
-You can also embed plots, for example:
+In order to load the dataset we took these steps:
+
+## Cleaning the Dataset
+
+To clean the data we decided to do this:
+
 
 ```{r pressure, echo=FALSE}
 plot(pressure)
