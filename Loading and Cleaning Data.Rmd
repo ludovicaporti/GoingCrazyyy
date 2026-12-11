@@ -8,7 +8,7 @@ output:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-zdata<-read.csv('region_z.csv')
+zdata<-read.csv("region_z.csv")
 ```
 
 ## Loading the Dataset
@@ -21,9 +21,9 @@ To clean the data we decided to do this:
 1. Check how many rows have Age and Physical as NA (2) and remove them
 
 ```{r}
-Data <- region_z
-length(which(is.na(Data$Age) | is.na(Data$Physical))) 
-Data1 <- Data[which(!is.na(Data$Age) & !is.na(Data$Physical)),] 
+
+length(which(is.na(zdata$Age) | is.na(zdata$Physical))) 
+zdata1 <- zdata[which(!is.na(zdata$Age) & !is.na(zdata$Physical)),] 
 ```
 
 ## Prepping the Data for Analysis
@@ -34,6 +34,14 @@ zdata$binary_mental<-ifelse(zdata$Mental == "Yes", 1, 0) ##1 if mental health is
 
 
 ```
+
+## Task 1
+#Running a binomial regression to assess whether individuals with on-going health issues believe their condition will get worse while waiting for treatment 
+```{r}
+fit.glm <- glm(binary_health ~ binary_belief, data = zdata, family = binomial)
+summary (fit.glm)
+```
+
 
 ```{r pressure, echo=FALSE}
 plot(pressure)
