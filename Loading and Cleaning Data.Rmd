@@ -8,12 +8,22 @@ output:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-zdata<-read.csv("region_z.csv")
+
 ```
 
 ## Loading the Dataset
 
 In order to load the dataset we took these steps:
+```{r}
+zdata<-read.csv("region_z.csv")
+library("openxlsx")
+library("here")
+A <- read.xlsx(xlsxFile=here("A.xlsx"))
+B <- read.xlsx(xlsxFile=here("B.xlsx"))
+P <- read.xlsx(xlsxFile=here("P.xlsx"))
+SouthEast <- read.xlsx(xlsxFile=here("SouthEast.xlsx"))
+```
+
 
 ## Cleaning the Dataset
 
