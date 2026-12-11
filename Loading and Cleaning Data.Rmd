@@ -22,9 +22,6 @@ A <- read.xlsx(xlsxFile=here("A.xlsx"))
 B <- read.xlsx(xlsxFile=here("B.xlsx"))
 P <- read.xlsx(xlsxFile=here("P.xlsx"))
 SouthEast <- read.xlsx(xlsxFile=here("SouthEast.xlsx"))
-#renaming columns to merge
-names(SouthEast)[names(SouthEast)== "Phusical"] <- "PH"
-names(SouthEast)[names(SouthEast)== "Mental"] <- "MH"
 ```
 
 
@@ -37,15 +34,18 @@ To clean the data we decided to do this:
 
 length(which(is.na(zdata$Age) | is.na(zdata$Physical))) 
 zdata1 <- zdata[which(!is.na(zdata$Age) & !is.na(zdata$Physical)),] 
+#renaming columns to merge
+names(SouthEast)[names(SouthEast)== "Phusical"] <- "PH"
+names(SouthEast)[names(SouthEast)== "Mental"] <- "MH"
+names(zdata)[names(zdata)== "Physical"] <- "PH"
+names(zdata)[names(zdata)== "Mental"] <- "MH"
 ```
 
 ## Prepping the Data for Analysis
 ```{r}
-zdata$binary_health<-ifelse(zdata$Physical == "Yes", 1, 0) ##1 if physical health issues is yes, 0 if no
+zdata$binary_health<-ifelse(zdata$PH == "Yes", 1, 0) ##1 if physical health issues is yes, 0 if no
 zdata$binary_belief<-ifelse(zdata$Belief == "Yes", 1, 0) ##1 if belief is yes, 0 if no
-zdata$binary_mental<-ifelse(zdata$Mental == "Yes", 1, 0) ##1 if mental health issues is yes, 0 if no
-
-
+zdata$binary_mental<-ifelse(zdata$MH == "Yes", 1, 0) ##1 if mental health issues is yes, 0 if no
 ```
 
 ## Task 1
