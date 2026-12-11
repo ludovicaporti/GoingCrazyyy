@@ -39,6 +39,18 @@ names(SouthEast)[names(SouthEast)== "Phusical"] <- "PH"
 names(SouthEast)[names(SouthEast)== "Mental"] <- "MH"
 names(zdata)[names(zdata)== "Physical"] <- "PH"
 names(zdata)[names(zdata)== "Mental"] <- "MH"
+#matching columns, merging data
+colnames(A)
+colnames(B)
+colnames(P)
+colnames(SouthEast)
+
+SouthEast_noID <- subset(SouthEast, select=-c(ID))
+colnames(SouthEast_noID)
+
+SouthEast_noIDorder <- SouthEast_noID[,c(1, 8, 2, 3, 4, 5, 6, 7)]
+colnames(SouthEast_noIDorder)
+merged <- rbind(A, B, P, SouthEast_noIDorder)
 ```
 
 ## Prepping the Data for Analysis
