@@ -36,7 +36,7 @@ zdata$binary_mental<-ifelse(zdata$Mental == "Yes", 1, 0) ##1 if mental health is
 ```
 
 ## Task 1
-#Running a binomial regression to assess whether individuals with on-going health issues believe their condition will get worse while waiting for treatment 
+Running a binomial regression to assess whether individuals with on-going health issues believe their condition will get worse while waiting for treatment 
 ```{r}
 fit.glm <- glm(binary_health ~ binary_belief, data = zdata, family = binomial)
 summary (fit.glm)
