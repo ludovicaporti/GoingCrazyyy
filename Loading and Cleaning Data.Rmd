@@ -26,6 +26,14 @@ length(which(is.na(Data$Age) | is.na(Data$Physical)))
 Data1 <- Data[which(!is.na(Data$Age) & !is.na(Data$Physical)),] 
 ```
 
+## Prepping the Data for Analysis
+```{r}
+zdata$binary_health<-ifelse(zdata$Physical == "Yes", 1, 0) ##1 if physical health issues is yes, 0 if no
+zdata$binary_belief<-ifelse(zdata$Belief == "Yes", 1, 0) ##1 if belief is yes, 0 if no
+zdata$binary_mental<-ifelse(zdata$Mental == "Yes", 1, 0) ##1 if mental health issues is yes, 0 if no
+
+
+```
 
 ```{r pressure, echo=FALSE}
 plot(pressure)
