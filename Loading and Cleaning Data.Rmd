@@ -67,6 +67,9 @@ fit.glm <- glm(binary_health ~ binary_belief, data = zdata, family = binomial)
 summary (fit.glm)
 ```
 
+## Task 2 
+
+## Task 3
 
 ```{r pressure, echo=FALSE}
 plot(pressure)
