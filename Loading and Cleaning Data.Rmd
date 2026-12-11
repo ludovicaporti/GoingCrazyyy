@@ -70,6 +70,7 @@ summary (fit.glm)
 Assess the prevalence of health issues in the cohort (adjusting for
 factors).
 ```{r}
+#we are aware this does not run as there are still some NAs 
 prevalence_health_condition <- glm(binary_mental ~ Age + binary_health,
            data = grouped,
            family = binomial(link = "logit"))
